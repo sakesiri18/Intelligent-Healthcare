@@ -1,0 +1,6 @@
+{
+  "name": "MediAdmin AI",
+  "description": "Smarter Healthcare Administration with AI — patient registration, appointment scheduling, billing, insurance verification, document organization, and a Gemini-powered administrative assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
