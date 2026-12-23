@@ -216,7 +216,39 @@ function MediAdminApp() {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
       console.error('Sign-in error:', err);
-      setAuthError('Sign-in was cancelled or blocked. Please allow popups and try again.');
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code || '')
+          : '';
+      const host = typeof window !== 'undefined' ? window.location.hostname : '';
+
+      if (code === 'auth/unauthorized-domain') {
+        setAuthError(
+          `This deployed domain (${host}) is not authorized for Google Sign-In yet. Add "${host}" in Firebase Console → Authentication → Settings → Authorized domains, then try again.`
+        );
+      } else if (code === 'auth/popup-blocked') {
+        setAuthError(
+          'Your browser blocked the Google Sign-In popup. Please allow popups for this site and click Sign in with Google again.'
+        );
+      } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        setAuthError('Sign-in window was closed before completing. Please try again.');
+      } else if (code === 'auth/operation-not-allowed') {
+        setAuthError(
+          'Google Sign-In is disabled in Firebase Console. Enable Google under Authentication → Sign-in method.'
+        );
+      } else if (code === 'auth/network-request-failed') {
+        setAuthError('Network error while connecting to Google Sign-In. Please check your connection and retry.');
+      } else if (code === 'auth/internal-error') {
+        setAuthError(
+          `Google Sign-In encountered an internal error. Verify that "${host}" is listed under Firebase Authorized domains and third-party popups are allowed.`
+        );
+      } else {
+        setAuthError(
+          code
+            ? `Google Sign-In failed (${code}). Please verify your browser allows popups and this domain is authorized.`
+            : 'Google Sign-In was cancelled or blocked. Please allow popups and try again.'
+        );
+      }
     } finally {
       setSigningIn(false);
     }

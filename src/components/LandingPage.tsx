@@ -142,9 +142,12 @@ export function LandingPage({ onSignIn, signingIn, authError }: LandingPageProps
               </div>
 
               {authError && (
-                <p className="mt-4 text-sm text-[#B91C1C]" role="alert">
+                <div
+                  className="mt-4 max-w-xl px-4 py-3 text-sm leading-relaxed text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-lg select-text"
+                  role="alert"
+                >
                   {authError}
-                </p>
+                </div>
               )}
 
               <p className="mt-6 text-xs text-[#64748B]">
